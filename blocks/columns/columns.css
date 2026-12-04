@@ -31,3 +31,148 @@
     order: unset;
   }
 }
+
+.columns.columns-2-cols > div {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--background-color);
+  box-shadow: 0 12px 32px rgb(19 19 19 / 12%);
+}
+
+.columns.columns-2-cols {
+  margin-block: 24px;
+}
+
+.columns.columns-2-cols > div > .columns-img-col {
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.columns.columns-2-cols > div > .columns-img-col picture,
+.columns.columns-2-cols > div > .columns-img-col img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.columns.columns-2-cols > div > .columns-img-col img {
+  object-fit: cover;
+}
+
+.columns.columns-2-cols > div > div:not(.columns-img-col) {
+  box-sizing: border-box;
+  padding: 28px;
+}
+
+@media (width >= 900px) {
+  .columns.columns-2-cols > div {
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .columns.columns-2-cols > div > .columns-img-col {
+    flex: 0 0 48%;
+    aspect-ratio: auto;
+  }
+
+  .columns.columns-2-cols > div > div:not(.columns-img-col) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+  }
+}
+
+/* stylelint-disable no-descending-specificity */
+.columns.columns-3-cols {
+  margin-block: 24px;
+}
+
+:where(.columns.columns-3-cols) > div {
+  gap: 24px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:where(.columns.columns-3-cols) > div > div {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 150px;
+  border: 1px solid #e7e5e4;
+  border-top: 4px solid #f97316;
+  border-radius: 16px;
+  background: var(--background-color);
+  box-shadow: 0 8px 20px rgb(19 19 19 / 10%);
+}
+
+:where(.columns.columns-3-cols) > div > div:first-child {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #fed7aa 0%, #fb923c 100%);
+  box-shadow: none;
+  text-align: center;
+}
+
+:where(.columns.columns-3-cols) > div > div:first-child h1,
+:where(.columns.columns-3-cols) > div > div:first-child h2,
+:where(.columns.columns-3-cols) > div > div:first-child h3,
+:where(.columns.columns-3-cols) > div > div:first-child h4,
+:where(.columns.columns-3-cols) > div > div:first-child h5,
+:where(.columns.columns-3-cols) > div > div:first-child h6 {
+  margin: 0;
+  color: #431407;
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.15;
+}
+
+:where(.columns.columns-3-cols) > div > div:nth-child(2) {
+  display: flex;
+  align-items: center;
+  padding: 24px 32px;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+}
+
+:where(.columns.columns-3-cols) > div > div:nth-child(2) p {
+  margin: 0;
+}
+
+:where(.columns.columns-3-cols) > div > div:nth-child(3) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+:where(.columns.columns-3-cols) > div > div:nth-child(3) p.button-wrapper {
+  margin: 0;
+}
+
+:where(.columns.columns-3-cols) > div > div:nth-child(3) a.button.primary {
+  border-color: #111827;
+  background: #111827;
+  color: var(--background-color);
+}
+.columns.columns-3-cols > div {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.columns.columns-3-cols > div > div {
+  flex: 0 0 auto;
+}
+
+.columns.columns-3-cols > div > div:nth-child(2) {
+  justify-content: center;
+  text-align: center;
+}
+/* stylelint-enable no-descending-specificity */

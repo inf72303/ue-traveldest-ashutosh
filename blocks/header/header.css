@@ -269,4 +269,80 @@ header nav .nav-sections ul > li > ul > li {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+  margin-left: auto;
+}
+
+header nav .nav-tools > .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+header nav .nav-tools > .default-content-wrapper > p {
+  display: flex;
+  align-items: center;
+}
+
+header nav .nav-tools .icon-search {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+header nav .nav-tools .icon-search img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+header nav .nav-tools .button-wrapper {
+  margin: 0;
+}
+
+header nav .nav-tools .button-wrapper > a.button.primary:any-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+  color: white;
+  font-size: var(--body-font-size-xs);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgb(234 88 12 / 20%);
+}
+
+header nav .nav-tools .button-wrapper > a.button.primary:any-link:hover,
+header nav .nav-tools .button-wrapper > a.button.primary:any-link:focus-visible {
+  background: linear-gradient(90deg, #ea580c 0%, #c2410c 100%);
+  color: white;
+}
+
+@media (width < 600px) {
+  header nav {
+    gap: 0 12px;
+    padding: 0 16px;
+  }
+
+  header nav .nav-tools > .default-content-wrapper {
+    gap: 8px;
+  }
+
+  header nav .nav-tools .icon-search,
+  header nav .nav-tools .icon-search img {
+    width: 20px;
+    height: 20px;
+  }
+
+  header nav .nav-tools .button-wrapper > a.button.primary:any-link {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
 }
