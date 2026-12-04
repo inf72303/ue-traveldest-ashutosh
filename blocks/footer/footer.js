@@ -1,6 +1,22 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
+function decorateContactIcons(groups) {
+  [...groups.querySelectorAll('.footer-group')]
+    .filter((group) => /contact/i.test(group.querySelector('h2')?.textContent || ''))
+    .forEach((group) => {
+      group.querySelectorAll('li').forEach((item) => {
+        const icon = item.querySelector(':scope > .icon');
+        if (!icon) return;
+        const label = document.createElement('span');
+        label.className = 'footer-contact-text';
+        label.append(...[...item.childNodes].filter((node) => node !== icon));
+        item.classList.add('footer-contact');
+        item.append(label);
+      });
+    });
+}
+
 function decorateFooterContent(footer) {
   const content = footer.querySelector('.default-content-wrapper');
   if (!content) return;
@@ -57,6 +73,8 @@ function decorateFooterContent(footer) {
       brand.append(item);
     }
   });
+
+  decorateContactIcons(groups);
 
   const layout = document.createElement('div');
   layout.className = 'footer-layout';

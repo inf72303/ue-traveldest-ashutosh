@@ -75,6 +75,41 @@ footer .footer-group li + li {
   margin-top: 10px;
 }
 
+footer .footer-group li:not(.footer-contact):has(> .icon) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+footer .footer-group li:not(.footer-contact) > .icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 7px;
+  background-color: white;
+}
+
+footer .footer-group li.footer-contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+footer .footer-group li.footer-contact > .icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+footer .footer-group li.footer-contact > .footer-contact-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 footer .footer a:any-link {
   color: #ffd28a;
 }
