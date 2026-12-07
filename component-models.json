@@ -165,6 +165,13 @@
         "valueType": "string"
       },
       {
+        "component": "richtext",
+        "name": "description",
+        "value": "",
+        "label": "Description",
+        "valueType": "string"
+      },
+      {
         "component": "text-input",
         "name": "linkText",
         "label": "Link Text",
