@@ -114,12 +114,29 @@ export function decorateButtons(main) {
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
+function decoratePlanning(main) {
+  const section = main.querySelector('#planning-by-season')?.closest('.section');
+  if (!section) return;
+  section.classList.add('planning');
+  const cards = document.createElement('div');
+  cards.className = 'planning-cards';
+  section.querySelectorAll('.default-content-wrapper > p').forEach((p) => {
+    const season = ['winter', 'summer', 'monsoon']
+      .find((name) => p.querySelector('strong')?.textContent.toLowerCase().includes(name));
+    if (!season) return;
+    p.classList.add('planning-card', `planning-${season}`);
+    cards.append(p);
+  });
+  if (cards.children.length) section.querySelector('.default-content-wrapper').append(cards);
+}
+
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decoratePlanning(main);
 }
 
 /**

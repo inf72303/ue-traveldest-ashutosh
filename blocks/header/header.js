@@ -108,6 +108,39 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   }
 }
 
+const SECTION_LINKS = {
+  destinations: '/destinations#north-karnataka',
+  stories: '/destinations#himavad-gopalaswamy-betta',
+  planning: '/destinations#planning-by-season',
+};
+
+function setupSmoothScroll(nav, navSections) {
+  navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((item) => {
+    const label = item.textContent.trim().toLowerCase();
+    const href = SECTION_LINKS[label];
+    if (!href) return;
+    let link = item.querySelector('a');
+    if (!link) {
+      link = document.createElement('a');
+      link.textContent = item.textContent.trim();
+      item.textContent = '';
+      item.append(link);
+    }
+    link.href = href;
+    link.addEventListener('click', (e) => {
+      const { pathname, hash } = new URL(link.href);
+      const samePage = pathname === window.location.pathname;
+      const target = samePage && document.getElementById(hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      window.history.pushState(null, '', hash);
+      if (!isDesktop.matches) toggleMenu(nav, navSections, false);
+    });
+  });
+}
+
 /**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
@@ -150,6 +183,8 @@ export default async function decorate(block) {
       });
     });
   }
+
+  if (navSections) setupSmoothScroll(nav, navSections);
 
   // hamburger for mobile
   const hamburger = document.createElement('div');

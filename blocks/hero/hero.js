@@ -9,6 +9,26 @@ export default function decorate(block) {
 
   if (!heroContent) return;
 
+  const eyebrowRow = heroContent.previousElementSibling;
+  const eyebrowText = eyebrowRow?.textContent.trim();
+  const isImageRow = eyebrowRow?.querySelector('picture, img');
+  if (eyebrowText && !isImageRow) {
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'hero-eyebrow';
+    eyebrow.textContent = eyebrowText;
+    heroContent.prepend(eyebrow);
+    eyebrowRow.remove();
+  }
+
+  const descriptionRow = heroContent.nextElementSibling;
+  const descriptionContent = descriptionRow?.firstElementChild;
+  const isButtonLinkRow = descriptionRow?.querySelector('a');
+  if (descriptionContent?.textContent.trim() && !isButtonLinkRow) {
+    descriptionContent.classList.add('hero-description');
+    heroContent.append(descriptionContent);
+    descriptionRow.remove();
+  }
+
   const buttons = document.createElement('div');
   buttons.className = 'hero-buttons';
 

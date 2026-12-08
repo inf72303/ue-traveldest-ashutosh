@@ -1,1 +1,85 @@
 /* add global styles that can be loaded post LCP here */
+
+/* planning by season */
+main .section.planning h1 {
+  margin-block: 32px 28px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #fed7aa 0%, #fb923c 100%);
+  color: #431407;
+  font-size: var(--heading-font-size-l);
+  text-align: center;
+}
+
+main .section.planning .planning-cards {
+  display: grid;
+  gap: 24px;
+}
+
+main .section.planning .planning-card {
+  --season-color: #2563eb;
+  --season-tint: #eff6ff;
+
+  position: relative;
+  margin: 0;
+  padding: 28px 24px 24px;
+  border-top: 5px solid var(--season-color);
+  border-radius: 12px;
+  background: var(--season-tint);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .section.planning .planning-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 14%);
+}
+
+main .section.planning .planning-card::before {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+main .section.planning .planning-winter::before {
+  content: '\2744\FE0F';
+}
+
+main .section.planning .planning-summer {
+  --season-color: #ea580c;
+  --season-tint: #fff7ed;
+}
+
+main .section.planning .planning-summer::before {
+  content: '\2600\FE0F';
+}
+
+main .section.planning .planning-monsoon {
+  --season-color: #15803d;
+  --season-tint: #f0fdf4;
+}
+
+main .section.planning .planning-monsoon::before {
+  content: '\1F327\FE0F';
+}
+
+main .section.planning .planning-card strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--season-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: 1.25;
+}
+
+main .section.planning .planning-card br {
+  display: none;
+}
+
+@media (width >= 900px) {
+  main .section.planning .planning-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
