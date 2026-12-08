@@ -24,10 +24,33 @@ export default function decorate(block) {
     });
     ul.append(li);
   });
-  ul.querySelectorAll('picture > img').forEach((img) => {
-    const optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
-    moveInstrumentation(img, optimizedPic.querySelector('img'));
-    img.closest('picture').replaceWith(optimizedPic);
+  const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      imageObserver.unobserve(entry.target);
+      const { src, alt, img } = entry.target.lazyImage;
+      const optimizedPic = createOptimizedPicture(src, alt, false, [{ width: '750' }]);
+      moveInstrumentation(img, optimizedPic.querySelector('img'));
+      entry.target.replaceChildren(optimizedPic);
+    });
+  });
+  ul.querySelectorAll('.cards-card-image').forEach((wrapper) => {
+    const img = wrapper.querySelector('picture > img');
+    if (!img) return;
+    wrapper.lazyImage = { src: img.src, alt: img.alt, img };
+    wrapper.replaceChildren();
+    imageObserver.observe(wrapper);
+  });
+  const sectionHeading = [...block.parentElement.previousElementSibling?.querySelectorAll('h1, h2') || []].pop();
+  const titleLevel = sectionHeading ? Number(sectionHeading.tagName[1]) + 1 : 3;
+  ul.querySelectorAll('.cards-card-body').forEach((body) => {
+    body.querySelectorAll('h3, h4, h5, h6').forEach((heading) => {
+      const replacement = document.createElement(heading.tagName === 'H6' ? 'p' : `h${titleLevel}`);
+      moveInstrumentation(heading, replacement);
+      replacement.id = heading.id;
+      replacement.append(...heading.childNodes);
+      heading.replaceWith(replacement);
+    });
   });
   block.replaceChildren(ul);
 }

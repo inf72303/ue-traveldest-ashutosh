@@ -3,6 +3,12 @@
  * @param {Element} block The hero element
  */
 export default function decorate(block) {
+  const heroImage = block.querySelector('picture img');
+  if (heroImage) {
+    heroImage.fetchPriority = 'high';
+    heroImage.loading = 'eager';
+  }
+
   const contentWrapper = block.parentElement?.nextElementSibling;
   const heading = block.querySelector('h1');
   const heroContent = heading?.parentElement?.parentElement;
